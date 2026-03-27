@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>考研考公资料分享平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background: #f5f7fa;
+            color: #333;
+        }
+        .login-box, .register-box {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            max-width: 450px;
+            margin: 80px auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        button {
+            width: auto;
+            padding: 8px 16px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-right: 8px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        .link span {
+            color: #3498db;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .msg {
+            color: #27ae60;
+            text-align: center;
+            margin: 10px 0;
+        }
+        .btn-center {
+            text-align: center;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .category-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        .category-bar button {
+            width: auto;
+            padding: 10px 18px;
+        }
+        .category-bar button.active {
+            background: #2980b9;
+        }
+        .publish-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .material-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            position: relative;
+        }
+        .material-item h3 {
+            margin-bottom: 12px;
+            color: #2c3e50;
+        }
+        .text-content {
+            white-space: pre-wrap;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        .video-box {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin: 10px 0;
+        }
+        .video-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+        }
+        .material-info {
+            color: #999;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+        .comment-area {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            display: none;
+        }
+        .comment {
+            padding: 8px 0;
+            color: #555;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .comment:last-child {
+            border-bottom: none;
+        }
+        .page { display: none; }
+        .page.show { display: block; }
+        .delete-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e74c3c;
+            color: white;
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+<div id="loginPage" class="page show">
+    <div class="login-box">
+        <h1>用户登录</h1>
+        <input id="loginUser" placeholder="用户名">
+        <input id="loginPwd" type="password" placeholder="密码">
+        <div class="btn-center">
+            <button onclick="login()">登录</button>
+        </div>
+        <div id="loginMsg" class="msg"></div>
+        <div class="link">没有账号？<span onclick="showPage('registerPage')">去注册</span></div>
+    </div>
+</div>
+
+<div id="registerPage" class="page">
+    <div class="register-box">
+        <h1>用户注册</h1>
+        <input id="regUser" placeholder="用户名">
+        <input id="regPwd" type="password" placeholder="密码">
+        <input id="regNickname" placeholder="昵称">
+        <div class="btn-center">
+            <button onclick="register()">注册</button>
+        </div>
+        <div id="regMsg" class="msg"></div>
+        <div class="link">已有账号？<span onclick="showPage('loginPage')">去登录</span></div>
+    </div>
+</div>
+
+<div id="mainPage" class="page">
+    <div class="container">
+        <div class="main-header">
+            <h1>📚 考研考公资料分享平台</h1>
+            <button onclick="logout()" style="width:auto;padding:10px 16px;">退出登录</button>
+        </div>
+
+        <div class="category-bar">
+            <button class="cate-btn active" onclick="switchCategory(1)">行测资料</button>
+            <button class="cate-btn" onclick="switchCategory(2)">申论资料</button>
+            <button class="cate-btn" onclick="switchCategory(3)">考研政治</button>
+            <button class="cate-btn" onclick="switchCategory(4)">考研英语</button>
+        </div>
+
+        <div class="publish-box">
+            <h3>📝 发布新资料（当前板块：<span id="currentCate">行测资料</span>）</h3>
+            <input id="title" placeholder="资料标题">
+            <select id="dataType">
+                <option value="text">文字资料</option>
+                <option value="video">视频资料</option>
+            </select>
+            <textarea id="content" placeholder="文字直接写，视频粘贴嵌入代码" rows="6"></textarea>
+            <button onclick="publish()" style="width:100%;">发布资料</button>
+            <div id="publishMsg" class="msg"></div>
+        </div>
+
+        <div id="materialList"></div>
+    </div>
+</div>
+<script>
+    let currentUserId = null;
+    let currentCategory = 1;
+    let materials = [];
+    let allComments = {};
+
+    // 加载资料 + 评论
+    function loadAllData() {
+        const savedMaterials = localStorage.getItem('materials');
+        if (savedMaterials && savedMaterials !== '[]') {
+            materials = JSON.parse(savedMaterials);
+        } else {
+            materials = [
+                {id:1, title:"2026国考行测高频考点汇总", type:"text", content:"1. 言语理解：转折词后是重点\n2. 数量关系：优先代入排除法\n3. 判断推理：先看位置再数数量\n4. 资料分析：截位直除速算", cate:1, author:1, authorName:"备考小张"},
+                {id:2, title:"行测资料分析速算技巧视频", type:"video", content:'<iframe src="//player.bilibili.com/player.html?aid=28828884&page=1" frameborder="no" allowfullscreen></iframe>', cate:1, author:1, authorName:"公考老司机"},
+                {id:3, title:"申论大作文万能开头结尾", type:"text", content:"【开头】\n治国犹如栽树，本根不摇则枝叶茂荣。新时代背景下，XX关乎民生、关乎发展。\n\n【结尾】\n道阻且长，行则将至。我们要以功成必定有我的担当，在新征程上书写答卷。", cate:2, author:1, authorName:"申论杨老师"},
+                {id:4, title:"申论概括题答题技巧视频", type:"video", content:'<iframe src="//player.bilibili.com/player.html?aid=37777888&page=1" frameborder="no" allowfullscreen></iframe>', cate:2, author:1, authorName:"公考讲师"},
+                {id:5, title:"考研政治马原必背原理", type:"text", content:"1. 物质决定意识，意识反作用物质\n2. 矛盾是事物发展的源泉和动力\n3. 实践是认识的基础\n4. 人民群众是历史的创造者", cate:3, author:1, authorName:"政治李老师"},
+                {id:6, title:"政治马原高频考点讲解视频", type:"video", content:'<iframe src="//player.bilibili.com/player.html?aid=45555666&page=1" frameborder="no" allowfullscreen></iframe>', cate:3, author:1, authorName:"考研辅导"},
+                {id:7, title:"2026考研英语作文模板", type:"text", content:"【图画描述】\nAs is vividly depicted...\n\n【意义阐释】\nThe meaning can be interpreted...\n\n【个人观点】\nFrom my perspective, it is imperative...", cate:4, author:1, authorName:"英语王老师"},
+                {id:8, title:"英语作文高分技巧视频", type:"video", content:'<iframe src="//player.bilibili.com/player.html?aid=52222999&page=1" frameborder="no" allowfullscreen></iframe>', cate:4, author:1, authorName:"英语讲师"}
+            ];
+            saveMaterials();
+        }
+
+        const savedComments = localStorage.getItem('allComments');
+        allComments = savedComments ? JSON.parse(savedComments) : {};
+    }
+
+    function saveMaterials() {
+        localStorage.setItem('materials', JSON.stringify(materials));
+    }
+
+    function saveComments() {
+        localStorage.setItem('allComments', JSON.stringify(allComments));
+    }
+
+    function showPage(page) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('show'));
+        document.getElementById(page).classList.add('show');
+    }
+
+    function switchCategory(cateId) {
+        currentCategory = cateId;
+        document.querySelectorAll('.cate-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector(`.cate-btn:nth-child(${cateId})`).classList.add('active');
+        const names = ['', '行测资料', '申论资料', '考研政治', '考研英语'];
+        document.getElementById('currentCate').textContent = names[cateId];
+        document.querySelectorAll('.material-item').forEach(item => {
+            item.style.display = item.dataset.cate == cateId ? 'block' : 'none';
+        });
+    }
+
+    function login() {
+        const u = document.getElementById('loginUser').value;
+        const p = document.getElementById('loginPwd').value;
+        if (u && p) {
+            currentUserId = 1;
+            loadAllData();
+            renderAllMaterials();
+            showPage('mainPage');
+            switchCategory(1);
+            document.getElementById('loginMsg').textContent = '';
+        } else {
+            document.getElementById('loginMsg').textContent = '请输入用户名和密码';
+        }
+    }
+
+    function register() {
+        const u = document.getElementById('regUser').value;
+        const p = document.getElementById('regPwd').value;
+        const n = document.getElementById('regNickname').value;
+        if (u && p && n) {
+            alert('注册成功！请登录');
+            showPage('loginPage');
+        } else {
+            document.getElementById('regMsg').textContent = '请填写完整信息';
+        }
+    }
+
+    function logout() {
+        currentUserId = null;
+        showPage('loginPage');
+    }
+
+    function renderAllMaterials() {
+        const list = document.getElementById('materialList');
+        list.innerHTML = '';
+        materials.forEach(m => {
+            const html = `
+            <div class="material-item" data-cate="${m.cate}" data-id="${m.id}">
+                ${m.author == currentUserId ? `<button class="delete-btn" onclick="deleteMaterial(${m.id})">删除</button>` : ''}
+                <h3>${m.title}</h3>
+                ${m.type === 'text' ? `<div class="text-content">${m.content}</div>` : `<div class="video-box">${m.content}</div>`}
+                <div class="material-info">发布者：${m.authorName} | 分类：${['','行测','申论','考研政治','考研英语'][m.cate]}</div>
+
+                <button onclick="toggleComments(${m.id})">💬 查看评论</button>
+                <div class="comment-area" id="comments-${m.id}"></div>
+
+                <input id="c-${m.id}" placeholder="写下你的备考心得..." style="margin-top:10px;">
+                <button onclick="addComment(${m.id})">发表评论</button>
+            </div>`;
+            list.insertAdjacentHTML('beforeend', html);
+        });
+
+        // 渲染评论
+        for (let mid in allComments) {
+            const box = document.getElementById('comments-' + mid);
+            if (box) {
+                box.innerHTML = allComments[mid].map(c => `<div class="comment">${c}</div>`).join('');
+            }
+        }
+
+        switchCategory(currentCategory);
+    }
+
+    function publish() {
+        const title = document.getElementById('title').value;
+        const type = document.getElementById('dataType').value;
+        const content = document.getElementById('content').value;
+        if (!title || !content) {
+            document.getElementById('publishMsg').textContent = '❌ 请填写标题和内容！';
+            return;
+        }
+        materials.unshift({
+            id: Date.now(),
+            title,
+            type,
+            content,
+            cate: currentCategory,
+            author: currentUserId,
+            authorName: '我'
+        });
+        saveMaterials();
+        document.getElementById('title').value = '';
+        document.getElementById('content').value = '';
+        document.getElementById('publishMsg').textContent = '✅ 发布成功！';
+        renderAllMaterials();
+    }
+
+    function deleteMaterial(id) {
+        if (!confirm('确定删除？')) return;
+        materials = materials.filter(m => m.id !== id);
+        delete allComments[id];
+        saveMaterials();
+        saveComments();
+        renderAllMaterials();
+    }
+
+    function toggleComments(id) {
+        const box = document.getElementById('comments-' + id);
+        if (box.style.display === 'none' || box.style.display === '') {
+            box.style.display = 'block';
+            if (!allComments[id] || allComments[id].length === 0) {
+                box.innerHTML = '<div class="comment">资料很棒，感谢分享！</div>';
+            }
+        } else {
+            box.style.display = 'none';
+        }
+    }
+
+    function addComment(id) {
+        const input = document.getElementById('c-' + id);
+        const val = input.value.trim();
+        if (!val) return;
+
+        if (!allComments[id]) allComments[id] = [];
+        allComments[id].push(val);
+        saveComments();
+
+        const box = document.getElementById('comments-' + id);
+        box.innerHTML += `<div class="comment">${val}</div>`;
+        input.value = '';
+    }
+</script>
+</body>
+</html>
